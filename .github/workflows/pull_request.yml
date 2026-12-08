@@ -1,0 +1,16 @@
+name: Workflow PR
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pr:
+    name: PR
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: juv-dev/workflows/.github/workflows/frontend-pull-request.yml@v1
