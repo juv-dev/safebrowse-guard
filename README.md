@@ -135,13 +135,14 @@ src/
 rulesets/          Conjuntos de reglas versionados
   global/          Reglas independientes de idioma
   en/ es/ fr/ pt/ de/ it/ ja/   Reglas por idioma
-tests/
+test/
   unit/            Tests unitarios
   integration/     Tests de integración
   privacy/         Tests de garantías de privacidad
   security/        Tests de seguridad
   performance/     Tests de rendimiento
-  fixtures/        Datos de prueba compartidos
+  __mocks__/       Datos y dobles de prueba compartidos
+  e2e/             Tests end to end
 docs/
   legal/           Documentación legal (privacidad, términos)
 ```
