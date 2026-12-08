@@ -87,18 +87,19 @@ contraseña temporal de un solo uso. Los documentos de referencia están en
 
 ## Integración continua
 
-`.github/workflows/ci.yml` corre en cada push y en cada pull request. Cada paso
-es un job independiente y reporta su estado por separado:
+La integración continua usa los workflows compartidos de `juv-dev/workflows@v1`
+a través de cuatro archivos en `.github/workflows/`:
 
-| Job | Comando |
-| --- | --- |
-| `lint` | `pnpm install --frozen-lockfile` + `pnpm lint` |
-| `typecheck` | `pnpm install --frozen-lockfile` + `pnpm typecheck` |
-| `test` | `pnpm install --frozen-lockfile` + `pnpm test` |
-| `build` (matriz `chrome`, `firefox`) | `pnpm build:<target>` y subida del artefacto |
+| Workflow | Disparador | Qué hace |
+| --- | --- | --- |
+| `pull_request.yml` (`PR`) | Pull requests hacia `main` | Pipeline de 9 jobs: `vulnerability-scan`, `sca-scan`, `sast-scan` y `secrets-scan` en paralelo, luego `load-values`, `unit-test`, `e2e`, `sonarqube-check` y `validate-tag` |
+| `security_scan.yml` | Push a `main` y cada domingo 00:00 UTC | Escaneo de seguridad |
+| `release-tag.yml` | Push a `main` | Crea el tag `v<version>` y un release en borrador |
+| `push_release.yml` | Push de tags `v*` | Crea el release si el tag está en `main` |
 
-Un PR con un error de lint, de tipos o un test roto falla el job
-correspondiente y bloquea el merge.
+Un PR con un test roto o un hallazgo de seguridad falla el job
+correspondiente y bloquea el merge. `pnpm lint` y `pnpm typecheck` siguen
+disponibles para correrlos en local antes de abrir el PR.
 
 ## Estructura de carpetas
 
@@ -135,13 +136,13 @@ src/
 rulesets/          Conjuntos de reglas versionados
   global/          Reglas independientes de idioma
   en/ es/ fr/ pt/ de/ it/ ja/   Reglas por idioma
-tests/
-  unit/            Tests unitarios
-  integration/     Tests de integración
-  privacy/         Tests de garantías de privacidad
-  security/        Tests de seguridad
-  performance/     Tests de rendimiento
-  fixtures/        Datos de prueba compartidos
+test/
+  unit/            Tests de Vitest (solo se ejecuta test/unit/**)
+    integration/   Tests de integración
+    privacy/       Tests de garantías de privacidad
+    security/      Tests de seguridad
+  __mocks__/       Datos y dobles de prueba compartidos
+  e2e/             Tests end to end
 docs/
   legal/           Documentación legal (privacidad, términos)
 ```

@@ -8,7 +8,7 @@ export default tseslint.config(
       'coverage/**',
       'node_modules/**',
       'rulesets/**',
-      'tests/fixtures/csp-violations/**',
+      'test/__mocks__/csp-violations/**',
     ],
   },
   {

@@ -1,6 +1,6 @@
 {
   "name": "safebrowse-guard",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.15.0",
@@ -14,12 +14,14 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
     "build": "node scripts/build-extension.mjs",
     "build:chrome": "node scripts/build-extension.mjs chrome",
     "build:firefox": "node scripts/build-extension.mjs firefox"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
     "@types/node": "24.13.3",
     "@vitest/coverage-v8": "5.0.0",
     "esbuild-wasm": "0.28.2",
