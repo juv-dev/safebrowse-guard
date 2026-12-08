@@ -7,6 +7,7 @@ import type {
   LocalClassifier,
 } from '../../../src/core/app-channel/appClassificationClient';
 import {
+  APP_RESPONSE_TIMEOUT_MS,
   classifyWithFallback,
   isClassifyRequest,
   requestAppClassification,
@@ -94,6 +95,23 @@ describe('requestAppClassification', () => {
     await vi.advanceTimersByTimeAsync(40);
 
     await expect(pending).resolves.toBeNull();
+  });
+
+  it('should wait exactly the default timeout when no timeout is given', async () => {
+    vi.useFakeTimers();
+    const channel = createFakeChannel();
+    let settled = false;
+
+    const pending = requestAppClassification(REQUEST, channel).then((result) => {
+      settled = true;
+      return result;
+    });
+    await vi.advanceTimersByTimeAsync(APP_RESPONSE_TIMEOUT_MS - 1);
+    expect(settled).toBe(false);
+    await vi.advanceTimersByTimeAsync(1);
+
+    await expect(pending).resolves.toBeNull();
+    expect(settled).toBe(true);
   });
 
   it('should ignore a response that arrives after the timeout', async () => {
